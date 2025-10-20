@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="D:/Downloads/Telegram Desktop/УП ПМ 06/БД/UPPM06.db" readonly="0" foreign_keys="0" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="0" synchronous="1"/><attached/><window><main_tabs open="structure browser pragmas query" current="3"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="2350"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><current_table name="4,11:mainassignments"/><default_encoding codec=""/><browse_table_settings><table schema="main" name="assignments" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_"><sort/><column_widths><column index="1" value="110"/><column index="2" value="68"/><column index="3" value="82"/><column index="4" value="88"/><column index="5" value="115"/><column index="6" value="138"/><column index="7" value="127"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="users" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_"><sort/><column_widths><column index="1" value="65"/><column index="2" value="47"/><column index="3" value="80"/><column index="4" value="55"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="works" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_"><sort/><column_widths><column index="1" value="68"/><column index="2" value="48"/><column index="3" value="208"/><column index="4" value="115"/><column index="5" value="79"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table></browse_table_settings></tab_browse><tab_sql><sql name="BD">-- Создание таблицы работ
+CREATE TABLE works (
+    work_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    code TEXT NOT NULL,                      -- шифр работы
+    name TEXT NOT NULL,                      -- название работы
+    labor_intensity INTEGER NOT NULL,        -- трудоемкость (часы)
+    end_date DATE                            -- дата завершения
+);
+
+-- Создание таблицы сотрудников
+CREATE TABLE employees (
+    employee_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    full_name TEXT NOT NULL,                 -- ФИО сотрудника
+    position TEXT NOT NULL,                  -- должность
+    personnel_number TEXT UNIQUE NOT NULL    -- табельный номер
+);
+
+-- Таблица поручений (многие-ко-многим)
+CREATE TABLE assignments (
+    assignment_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    work_id INTEGER NOT NULL,
+    employee_id INTEGER NOT NULL,
+    issue_date DATE NOT NULL,                -- дата выдачи поручения
+    labor_intensity INTEGER,                 -- трудоемкость поручения
+    planned_end_date DATE,                   -- плановая дата окончания
+    actual_end_date DATE,                    -- реальная дата окончания
+    FOREIGN KEY (work_id) REFERENCES works (work_id),
+    FOREIGN KEY (employee_id) REFERENCES employees (employee_id)
+);
+
+-- Заполнение таблицы работ
+INSERT INTO works (code, name, labor_intensity, end_date) VALUES
+('W-001', 'Разработка технического задания', 120, '2025-03-15'),
+('W-002', 'Создание прототипа системы', 200, '2025-04-10'),
+('W-003', 'Тестирование и внедрение', 160, '2025-05-20');
+
+-- Заполнение таблицы сотрудников
+INSERT INTO employees (full_name, position, personnel_number) VALUES
+('Иванов Иван Иванович', 'Инженер-программист', 'E001'),
+('Петров Петр Петрович', 'Тестировщик', 'E002'),
+('Сидорова Анна Викторовна', 'Менеджер проекта', 'E003'),
+('Кузнецова Мария Сергеевна', 'Аналитик', 'E004');
+
+-- Заполнение таблицы поручений (связи сотрудников и работ)
+INSERT INTO assignments (work_id, employee_id, issue_date, labor_intensity, planned_end_date, actual_end_date) VALUES
+(1, 1, '2025-01-10', 60, '2025-02-15', '2025-02-20'),
+(1, 4, '2025-01-10', 60, '2025-02-20', '2025-02-22'),
+
+(2, 1, '2025-02-25', 100, '2025-03-25', '2025-03-30'),
+(2, 3, '2025-02-25', 100, '2025-03-25', '2025-04-05'),
+
+(3, 2, '2025-04-10', 80, '2025-05-10', '2025-05-18'),
+(3, 3, '2025-04-10', 80, '2025-05-10', '2025-05-20');
+</sql><sql name="Все поручения которые выполнены в срок">SELECT 
+    a.assignment_id AS &quot;ID поручения&quot;,
+    e.full_name AS &quot;Сотрудник&quot;,
+    e.position AS &quot;Должность&quot;,
+    w.code AS &quot;Шифр работы&quot;,
+    w.name AS &quot;Название работы&quot;,
+    a.issue_date AS &quot;Дата выдачи поручения&quot;,
+    a.labor_intensity AS &quot;Трудоемкость поручения&quot;,
+    a.planned_end_date AS &quot;Плановая дата окончания&quot;,
+    a.actual_end_date AS &quot;Реальная дата окончания&quot;
+FROM assignments a
+JOIN workers e ON a.worker_id = e.worker_id
+JOIN works w ON a.work_id = w.work_id
+WHERE a.actual_end_date &lt;= a.planned_end_date
+ORDER BY a.actual_end_date;</sql><sql name="Сброс автоинкримента ">UPDATE sqlite_sequence SET seq = 0 WHERE name = 'users';
+UPDATE sqlite_sequence SET seq = 0 WHERE name = 'assignments';
+UPDATE sqlite_sequence SET seq = 0 WHERE name = 'workers';
+UPDATE sqlite_sequence SET seq = 0 WHERE name = 'works';</sql><current_tab id="2"/></tab_sql></sqlb_project>

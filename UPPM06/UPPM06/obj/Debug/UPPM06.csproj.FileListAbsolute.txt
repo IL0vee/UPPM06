@@ -1,0 +1,16 @@
+C:\Users\ILove\source\repos\UPPM06\UPPM06\obj\Debug\UPPM06.csproj.AssemblyReference.cache
+C:\Users\ILove\source\repos\UPPM06\UPPM06\obj\Debug\UPPM06.Properties.Resources.resources
+C:\Users\ILove\source\repos\UPPM06\UPPM06\obj\Debug\UPPM06.Registration.resources
+C:\Users\ILove\source\repos\UPPM06\UPPM06\obj\Debug\UPPM06.csproj.GenerateResource.cache
+C:\Users\ILove\source\repos\UPPM06\UPPM06\obj\Debug\UPPM06.csproj.CoreCompileInputs.cache
+C:\Users\ILove\source\repos\UPPM06\UPPM06\bin\Debug\UPPM06.exe.config
+C:\Users\ILove\source\repos\UPPM06\UPPM06\bin\Debug\UPPM06.exe
+C:\Users\ILove\source\repos\UPPM06\UPPM06\bin\Debug\UPPM06.pdb
+C:\Users\ILove\source\repos\UPPM06\UPPM06\obj\Debug\UPPM06.exe
+C:\Users\ILove\source\repos\UPPM06\UPPM06\obj\Debug\UPPM06.pdb
+C:\Users\ILove\source\repos\UPPM06\UPPM06\bin\Debug\System.Data.SQLite.dll
+C:\Users\ILove\source\repos\UPPM06\UPPM06\obj\Debug\UPPM06.csproj.Up2Date
+C:\Users\ILove\source\repos\UPPM06\UPPM06\bin\Debug\System.Data.SQLite.xml
+C:\Users\ILove\source\repos\UPPM06\UPPM06\obj\Debug\UPPM06.UserForm.resources
+C:\Users\ILove\source\repos\UPPM06\UPPM06\obj\Debug\UPPM06.AdminForm.resources
+C:\Users\ILove\source\repos\UPPM06\UPPM06\obj\Debug\UPPM06.RequestsForm.resources
